@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Design System Tokens - Minimalist Scale
+ */
+:root {
+  --primary: #991B1B;
+  /* Deep Red */
+  --secondary: #E0F2FE;
+  /* Light Blue */
+  --accent: #990000;
+  --bg-main: #FFFFFF;
+  --text-main: #000000;
+  --text-muted: #666666;
+
+  --shadow-soft: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-glass: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer utilities {
+  .btn-minimal {
+    @apply border border-black px-8 py-2 text-[11px] uppercase tracking-widest transition-all hover:bg-black hover:text-white;
+  }
+
+  .link-minimal {
+    @apply text-[10px] uppercase tracking-[0.2em] hover:text-primary transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/40 rounded-[var(--radius-xl)];
+    box-shadow: var(--shadow-glass);
+  }
+
+  .text-gradient-red {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-red {
+    box-shadow: var(--shadow-red);
+  }
+}
